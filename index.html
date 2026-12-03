@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSEMS — Online School Examination Management System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">OSEMS</div>
+        <div>
+          <h1>Online School Examination Management System</h1>
+          <p class="subtitle">Multi-Institution Assessment, Auto-Grading &amp; Academic Reporting</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="client-ip-badge" class="ip-pill" title="Detected Client IP Address">IP: detecting...</span>
+
+        <div class="mode-switch" role="tablist" aria-label="Portal Mode">
+          <button id="mode-student-btn" class="mode-btn active" type="button">Student Portal</button>
+          <button id="mode-admin-btn" class="mode-btn" type="button">Demo Teacher/Admin View</button>
+        </div>
+
+        <div id="user-pill" class="user-pill hidden">
+          <div class="user-pill-info">
+            <strong id="pill-name"></strong>
+            <span id="pill-meta"></span>
+          </div>
+          <button id="logout-btn" class="btn btn-outline btn-sm" type="button">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Global Alert Banner -->
+    <div id="global-alert" class="alert hidden" role="alert">
+      <span id="global-alert-text"></span>
+      <button id="global-alert-close" class="alert-close" type="button" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- STUDENT PORTAL VIEW                                              -->
+    <!-- ================================================================ -->
+    <section id="student-portal-section">
+      <!-- Auth View (shown when logged out) -->
+      <div id="auth-view" class="auth-layout">
+        <div class="card auth-intro">
+          <span class="eyebrow">Academic Portal</span>
+          <h2>Welcome to OSEMS</h2>
+          <p>
+            Students from <strong>Greenfield Institute of Technology</strong> or any external
+            school/college can register, take scheduled MCQ examinations, and receive instant
+            auto-graded results.
+          </p>
+
+          <div class="demo-box">
+            <h3>Quick Viva Demo Accounts</h3>
+            <p class="muted">Click to auto-fill credentials (password: <code>pass123</code>):</p>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-demo-id="STU101" data-demo-pass="pass123" data-demo-inst="Greenfield Institute of Technology">
+                Aarav Sharma (STU101)
+              </button>
+              <button type="button" class="chip-btn" data-demo-id="STU102" data-demo-pass="pass123" data-demo-inst="Greenfield Institute of Technology">
+                Priya Nair (STU102)
+              </button>
+            </div>
+            <p class="muted small-note">
+              Need to create exams or inspect reports? Switch to
+              <strong>Demo Teacher/Admin View</strong> in the header anytime.
+            </p>
+          </div>
+        </div>
+
+        <div class="card auth-card">
+          <div class="tab-bar">
+            <button id="tab-login-btn" class="tab-btn active" type="button">Student Login</button>
+            <button id="tab-register-btn" class="tab-btn" type="button">New Student Registration</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="form-stack" novalidate>
+            <div class="field">
+              <label for="login-student-id">Student ID <span class="req">*</span></label>
+              <input id="login-student-id" type="text" placeholder="e.g., STU101" required />
+            </div>
+
+            <div class="field">
+              <label for="login-password">Password <span class="req">*</span></label>
+              <input id="login-password" type="password" placeholder="Enter your password" required />
+            </div>
+
+            <div class="field">
+              <label for="login-institution">Institution Name <span class="muted">(optional, for disambiguation)</span></label>
+              <input id="login-institution" type="text" list="institution-list" placeholder="Leave blank if ID is unique" />
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Sign In to Student Portal</button>
+          </form>
+
+          <!-- Registration Form -->
+          <form id="register-form" class="form-stack hidden" novalidate>
+            <div class="field">
+              <label for="reg-institution">Institution / School / College Name <span class="req">*</span></label>
+              <input
+                id="reg-institution"
+                type="text"
+                list="institution-list"
+                value="Greenfield Institute of Technology"
+                placeholder="Enter your school or college name"
+                required
+              />
+              <small class="field-hint">Defaulted to Greenfield Institute of Technology — edit for any other college.</small>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="reg-student-id">Student ID <span class="req">*</span></label>
+                <input id="reg-student-id" type="text" placeholder="e.g., STU205" required />
+              </div>
+
+              <div class="field">
+                <label for="reg-student-name">Full Name <span class="req">*</span></label>
+                <input id="reg-student-name" type="text" placeholder="e.g., Riya Verma" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reg-password">Password <span class="req">*</span></label>
+              <input id="reg-password" type="password" placeholder="Minimum 3 characters" required />
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Register &amp; Continue</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Student Dashboard (shown when logged in) -->
+      <div id="student-dashboard" class="hidden">
+        <div class="subnav-bar">
+          <div class="subnav-tabs">
+            <button id="stu-tab-exams" class="subnav-btn active" type="button">Available Exams</button>
+            <button id="stu-tab-results" class="subnav-btn" type="button">My Results</button>
+          </div>
+          <button id="stu-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh</button>
+        </div>
+
+        <!-- Available Exams List -->
+        <div id="student-exams-panel">
+          <div class="section-header">
+            <div>
+              <h2>Available Examinations</h2>
+              <p class="muted" id="student-exam-scope-note"></p>
+            </div>
+          </div>
+          <div id="student-exams-grid" class="card-grid"></div>
+        </div>
+
+        <!-- Active Exam Taking Panel -->
+        <div id="student-take-panel" class="hidden">
+          <div class="card exam-runner-header">
+            <div>
+              <span class="eyebrow" id="take-exam-inst"></span>
+              <h2 id="take-exam-title"></h2>
+              <p class="muted" id="take-exam-meta"></p>
+            </div>
+            <button id="cancel-take-btn" class="btn btn-outline" type="button">Back to Exams</button>
+          </div>
+
+          <form id="take-exam-form" class="question-stack"></form>
+        </div>
+
+        <!-- Instant Submission Confirmation Panel -->
+        <div id="student-submission-result" class="card result-spotlight hidden"></div>
+
+        <!-- Student Results Panel -->
+        <div id="student-results-panel" class="hidden">
+          <div class="card filter-card">
+            <div class="section-header compact">
+              <div>
+                <h2>Examination Results</h2>
+                <p class="muted">Inspect evaluated scores or check status for a specific exam.</p>
+              </div>
+              <div class="inline-controls">
+                <select id="student-result-exam-filter" aria-label="Filter by exam">
+                  <option value="">All Attempted Exams</option>
+                </select>
+                <button id="check-result-btn" class="btn btn-primary btn-sm" type="button">Check Result</button>
+              </div>
+            </div>
+          </div>
+          <div id="student-results-content" class="stack-md"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TEACHER / ADMIN VIEW                                             -->
+    <!-- ================================================================ -->
+    <section id="admin-portal-section" class="hidden">
+      <div class="subnav-bar">
+        <div class="subnav-tabs">
+          <button id="adm-tab-create" class="subnav-btn active" type="button">Create New Exam</button>
+          <button id="adm-tab-reports" class="subnav-btn" type="button">Reports &amp; Notifications</button>
+        </div>
+        <span class="badge badge-info">Demo Teacher / Admin Mode</span>
+      </div>
+
+      <!-- Create New Exam Panel -->
+      <div id="admin-create-panel" class="card">
+        <div class="section-header">
+          <div>
+            <h2>Create New Examination &amp; Question Set</h2>
+            <p class="muted">
+              Schedule a new exam for any institution or all institutions. SQLite automatically checks
+              date &amp; time-slot overlaps.
+            </p>
+          </div>
+          <button id="fill-sample-exam-btn" class="btn btn-outline btn-sm" type="button">
+            Auto-Fill Sample Exam
+          </button>
+        </div>
+
+        <form id="create-exam-form" class="form-stack" novalidate>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="exam-institution">Target Institution <span class="req">*</span></label>
+              <div class="input-with-chip">
+                <input
+                  id="exam-institution"
+                  type="text"
+                  list="institution-list"
+                  value="Greenfield Institute of Technology"
+                  placeholder="Institution name or All Institutions"
+                  required
+                />
+                <button id="set-all-inst-btn" class="chip-btn" type="button">All Institutions</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="exam-subject">Subject Name <span class="req">*</span></label>
+              <input id="exam-subject" type="text" placeholder="e.g., Database Management Systems" required />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="exam-date">Exam Date <span class="req">*</span></label>
+              <input id="exam-date" type="date" required />
+            </div>
+
+            <div class="field">
+              <label for="exam-start-time">Start Time <span class="req">*</span></label>
+              <input id="exam-start-time" type="time" value="14:00" required />
+            </div>
+
+            <div class="field">
+              <label for="exam-end-time">End Time <span class="req">*</span></label>
+              <input id="exam-end-time" type="time" value="15:00" required />
+            </div>
+          </div>
+
+          <div class="questions-builder-header">
+            <h3>Multiple-Choice Questions</h3>
+            <button id="add-question-btn" class="btn btn-outline btn-sm" type="button">+ Add Question</button>
+          </div>
+
+          <div id="questions-builder-list" class="question-stack"></div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Save Exam &amp; Publish Schedule</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Reports & Notifications Panel -->
+      <div id="admin-reports-panel" class="hidden stack-lg">
+        <div id="admin-kpi-grid" class="kpi-grid"></div>
+
+        <div class="card">
+          <div class="section-header compact">
+            <div>
+              <h2>Upcoming Exam Schedules &amp; Notifications</h2>
+              <p class="muted">Live schedule feed across all institutions.</p>
+            </div>
+            <button id="admin-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh Reports</button>
+          </div>
+          <div id="admin-notifications-list" class="notifications-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2>Student &amp; Institution Result Report</h2>
+              <p class="muted">Filter by institution, student ID, or exam. Invalid IDs display clear diagnostics.</p>
+            </div>
+          </div>
+
+          <form id="report-filter-form" class="filter-bar">
+            <div class="field">
+              <label for="filter-institution">Institution</label>
+              <input id="filter-institution" type="text" list="institution-list" placeholder="All institutions" />
+            </div>
+
+            <div class="field">
+              <label for="filter-student-id">Student ID</label>
+              <input id="filter-student-id" type="text" placeholder="e.g., STU101" />
+            </div>
+
+            <div class="field">
+              <label for="filter-exam-id">Exam</label>
+              <select id="filter-exam-id">
+                <option value="">All Exams</option>
+              </select>
+            </div>
+
+            <div class="filter-actions">
+              <button class="btn btn-primary btn-sm" type="submit">Filter</button>
+              <button id="reset-filter-btn" class="btn btn-outline btn-sm" type="button">Reset</button>
+            </div>
+          </form>
+
+          <div id="report-feedback" class="hidden"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Student Name</th>
+                  <th>Institution</th>
+                  <th>Subject</th>
+                  <th>Date &amp; Slot</th>
+                  <th>Marks</th>
+                  <th>Percentage</th>
+                  <th>Status</th>
+                  <th>User IP</th>
+                  <th>Submitted At</th>
+                </tr>
+              </thead>
+              <tbody id="admin-results-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="institution-list"></datalist>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
