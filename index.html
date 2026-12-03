@@ -214,4 +214,1133 @@
       border: none;
       border-radius: 8px;
       padding: 0.65rem 1.1rem;
-      font-size: 0
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm { padding: 0.44rem 0.85rem; font-size: 0.83rem; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #ffffff; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-danger-outline { background: #ffffff; color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge { display: inline-flex; align-items: center; padding: 0.22rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-success { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
+    .badge-info { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #bfdbfe; }
+    .badge-neutral { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .section-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.9rem; margin-bottom: 1rem; }
+    .section-header.compact { margin-bottom: 0.75rem; }
+    .section-header h2 { margin: 0 0 0.2rem; font-size: 1.2rem; }
+    .section-header p { margin: 0; font-size: 0.9rem; }
+    .inline-controls { display: flex; align-items: center; gap: 0.5rem; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1rem; }
+    .exam-card { display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; }
+    .exam-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .exam-card h3 { margin: 0.25rem 0 0.35rem; font-size: 1.08rem; }
+    .exam-meta { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.86rem; color: var(--muted); }
+    .exam-card-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.65rem; border-top: 1px solid var(--border); }
+    .exam-runner-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .exam-runner-header h2 { margin: 0.15rem 0; }
+    .question-stack { display: flex; flex-direction: column; gap: 1rem; }
+    .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem; box-shadow: var(--shadow); }
+    .question-card.unanswered-highlight { border-color: var(--warning); background: #fffdf5; }
+    .question-title { margin: 0 0 0.8rem; font-size: 1rem; font-weight: 600; }
+    .options-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--surface-alt);
+    }
+    .option-label:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .questions-builder-header { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 1rem; }
+    .questions-builder-header h3 { margin: 0; font-size: 1rem; }
+    .builder-q-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .builder-q-head { display: flex; align-items: center; justify-content: space-between; }
+    .form-actions { display: flex; justify-content: flex-end; padding-top: 0.5rem; }
+    .result-spotlight { border-left: 5px solid var(--primary); }
+    .result-spotlight.pass { border-left-color: var(--success); }
+    .result-spotlight.fail { border-left-color: var(--danger); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.9rem; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-value { margin-top: 0.3rem; font-size: 1.55rem; font-weight: 800; color: var(--text); }
+    .notifications-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .notif-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 0.95rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); }
+    .filter-bar { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 0.75rem; align-items: end; margin-bottom: 1rem; }
+    .filter-actions { display: flex; gap: 0.45rem; }
+    .table-wrap { overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .data-table th, .data-table td { text-align: left; padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .data-table th { background: var(--surface-alt); color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .empty-state { text-align: center; padding: 1.8rem 1rem; color: var(--muted); background: var(--surface-alt); border: 1px dashed var(--border); border-radius: 10px; }
+    @media (max-width: 820px) {
+      .auth-layout, .form-grid-2, .form-grid-3, .options-list, .filter-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">OSEMS</div>
+        <div>
+          <h1>Online School Examination Management System</h1>
+          <p class="subtitle">Multi-Institution Assessment, Auto-Grading &amp; Academic Reporting</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <span id="client-ip-badge" class="ip-pill" title="Session Mode">Mode: Browser Demo</span>
+        <div class="mode-switch" role="tablist" aria-label="Portal Mode">
+          <button id="mode-student-btn" class="mode-btn active" type="button">Student Portal</button>
+          <button id="mode-admin-btn" class="mode-btn" type="button">Demo Teacher/Admin View</button>
+        </div>
+        <div id="user-pill" class="user-pill hidden">
+          <div class="user-pill-info">
+            <strong id="pill-name"></strong>
+            <span id="pill-meta"></span>
+          </div>
+          <button id="logout-btn" class="btn btn-outline btn-sm" type="button">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="global-alert" class="alert hidden" role="alert">
+      <span id="global-alert-text"></span>
+      <button id="global-alert-close" class="alert-close" type="button" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <section id="student-portal-section">
+      <div id="auth-view" class="auth-layout">
+        <div class="card auth-intro">
+          <span class="eyebrow">Academic Portal</span>
+          <h2>Welcome to OSEMS</h2>
+          <p>
+            Students from <strong>Greenfield Institute of Technology</strong> or any external
+            school/college can register, take scheduled MCQ examinations, and receive instant
+            auto-graded results.
+          </p>
+          <div class="demo-box">
+            <h3>Quick Viva Demo Accounts</h3>
+            <p class="muted">Click to auto-fill credentials (password: <code>pass123</code>):</p>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-demo-id="STU101" data-demo-pass="pass123" data-demo-inst="Greenfield Institute of Technology">
+                Aarav Sharma (STU101)
+              </button>
+              <button type="button" class="chip-btn" data-demo-id="STU102" data-demo-pass="pass123" data-demo-inst="Greenfield Institute of Technology">
+                Priya Nair (STU102)
+              </button>
+            </div>
+            <p class="muted small-note">
+              Need to create exams or inspect reports? Switch to
+              <strong>Demo Teacher/Admin View</strong> in the header anytime.
+            </p>
+          </div>
+        </div>
+
+        <div class="card auth-card">
+          <div class="tab-bar">
+            <button id="tab-login-btn" class="tab-btn active" type="button">Student Login</button>
+            <button id="tab-register-btn" class="tab-btn" type="button">New Student Registration</button>
+          </div>
+
+          <form id="login-form" class="form-stack" novalidate>
+            <div class="field">
+              <label for="login-student-id">Student ID <span class="req">*</span></label>
+              <input id="login-student-id" type="text" placeholder="e.g., STU101" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Password <span class="req">*</span></label>
+              <input id="login-password" type="password" placeholder="Enter your password" required />
+            </div>
+            <div class="field">
+              <label for="login-institution">Institution Name <span class="muted">(optional, for disambiguation)</span></label>
+              <input id="login-institution" type="text" list="institution-list" placeholder="Leave blank if ID is unique" />
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Sign In to Student Portal</button>
+          </form>
+
+          <form id="register-form" class="form-stack hidden" novalidate>
+            <div class="field">
+              <label for="reg-institution">Institution / School / College Name <span class="req">*</span></label>
+              <input id="reg-institution" type="text" list="institution-list" value="Greenfield Institute of Technology" required />
+              <small class="field-hint">Defaulted to Greenfield Institute of Technology — edit for any other college.</small>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="reg-student-id">Student ID <span class="req">*</span></label>
+                <input id="reg-student-id" type="text" placeholder="e.g., STU205" required />
+              </div>
+              <div class="field">
+                <label for="reg-student-name">Full Name <span class="req">*</span></label>
+                <input id="reg-student-name" type="text" placeholder="e.g., Riya Verma" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="reg-password">Password <span class="req">*</span></label>
+              <input id="reg-password" type="password" placeholder="Minimum 3 characters" required />
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Register &amp; Continue</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="student-dashboard" class="hidden">
+        <div class="subnav-bar">
+          <div class="subnav-tabs">
+            <button id="stu-tab-exams" class="subnav-btn active" type="button">Available Exams</button>
+            <button id="stu-tab-results" class="subnav-btn" type="button">My Results</button>
+          </div>
+          <button id="stu-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh</button>
+        </div>
+
+        <div id="student-exams-panel">
+          <div class="section-header">
+            <div>
+              <h2>Available Examinations</h2>
+              <p class="muted" id="student-exam-scope-note"></p>
+            </div>
+          </div>
+          <div id="student-exams-grid" class="card-grid"></div>
+        </div>
+
+        <div id="student-take-panel" class="hidden">
+          <div class="card exam-runner-header">
+            <div>
+              <span class="eyebrow" id="take-exam-inst"></span>
+              <h2 id="take-exam-title"></h2>
+              <p class="muted" id="take-exam-meta"></p>
+            </div>
+            <button id="cancel-take-btn" class="btn btn-outline" type="button">Back to Exams</button>
+          </div>
+          <form id="take-exam-form" class="question-stack"></form>
+        </div>
+
+        <div id="student-submission-result" class="card result-spotlight hidden"></div>
+
+        <div id="student-results-panel" class="hidden">
+          <div class="card filter-card">
+            <div class="section-header compact">
+              <div>
+                <h2>Examination Results</h2>
+                <p class="muted">Inspect evaluated scores or check status for a specific exam.</p>
+              </div>
+              <div class="inline-controls">
+                <select id="student-result-exam-filter" aria-label="Filter by exam">
+                  <option value="">All Attempted Exams</option>
+                </select>
+                <button id="check-result-btn" class="btn btn-primary btn-sm" type="button">Check Result</button>
+              </div>
+            </div>
+          </div>
+          <div id="student-results-content" class="stack-md"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-portal-section" class="hidden">
+      <div class="subnav-bar">
+        <div class="subnav-tabs">
+          <button id="adm-tab-create" class="subnav-btn active" type="button">Create New Exam</button>
+          <button id="adm-tab-reports" class="subnav-btn" type="button">Reports &amp; Notifications</button>
+        </div>
+        <span class="badge badge-info">Demo Teacher / Admin Mode</span>
+      </div>
+
+      <div id="admin-create-panel" class="card">
+        <div class="section-header">
+          <div>
+            <h2>Create New Examination &amp; Question Set</h2>
+            <p class="muted">Schedule a new exam for any institution or all institutions with date &amp; time overlap checks.</p>
+          </div>
+          <button id="fill-sample-exam-btn" class="btn btn-outline btn-sm" type="button">Auto-Fill Sample Exam</button>
+        </div>
+
+        <form id="create-exam-form" class="form-stack" novalidate>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="exam-institution">Target Institution <span class="req">*</span></label>
+              <div class="input-with-chip">
+                <input id="exam-institution" type="text" list="institution-list" value="Greenfield Institute of Technology" required />
+                <button id="set-all-inst-btn" class="chip-btn" type="button">All Institutions</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="exam-subject">Subject Name <span class="req">*</span></label>
+              <input id="exam-subject" type="text" placeholder="e.g., Database Management Systems" required />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="exam-date">Exam Date <span class="req">*</span></label>
+              <input id="exam-date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="exam-start-time">Start Time <span class="req">*</span></label>
+              <input id="exam-start-time" type="time" value="14:00" required />
+            </div>
+            <div class="field">
+              <label for="exam-end-time">End Time <span class="req">*</span></label>
+              <input id="exam-end-time" type="time" value="15:00" required />
+            </div>
+          </div>
+
+          <div class="questions-builder-header">
+            <h3>Multiple-Choice Questions</h3>
+            <button id="add-question-btn" class="btn btn-outline btn-sm" type="button">+ Add Question</button>
+          </div>
+
+          <div id="questions-builder-list" class="question-stack"></div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Save Exam &amp; Publish Schedule</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="admin-reports-panel" class="hidden stack-lg">
+        <div id="admin-kpi-grid" class="kpi-grid"></div>
+
+        <div class="card">
+          <div class="section-header compact">
+            <div>
+              <h2>Upcoming Exam Schedules &amp; Notifications</h2>
+              <p class="muted">Live schedule feed across all institutions.</p>
+            </div>
+            <button id="admin-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh Reports</button>
+          </div>
+          <div id="admin-notifications-list" class="notifications-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2>Student &amp; Institution Result Report</h2>
+              <p class="muted">Filter by institution, student ID, or exam.</p>
+            </div>
+          </div>
+
+          <form id="report-filter-form" class="filter-bar">
+            <div class="field">
+              <label for="filter-institution">Institution</label>
+              <input id="filter-institution" type="text" list="institution-list" placeholder="All institutions" />
+            </div>
+            <div class="field">
+              <label for="filter-student-id">Student ID</label>
+              <input id="filter-student-id" type="text" placeholder="e.g., STU101" />
+            </div>
+            <div class="field">
+              <label for="filter-exam-id">Exam</label>
+              <select id="filter-exam-id">
+                <option value="">All Exams</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button class="btn btn-primary btn-sm" type="submit">Filter</button>
+              <button id="reset-filter-btn" class="btn btn-outline btn-sm" type="button">Reset</button>
+            </div>
+          </form>
+
+          <div id="report-feedback" class="hidden"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Student Name</th>
+                  <th>Institution</th>
+                  <th>Subject</th>
+                  <th>Date &amp; Slot</th>
+                  <th>Marks</th>
+                  <th>Percentage</th>
+                  <th>Status</th>
+                  <th>Session IP</th>
+                  <th>Submitted At</th>
+                </tr>
+              </thead>
+              <tbody id="admin-results-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="institution-list"></datalist>
+
+  <script>
+    const STORAGE_KEY = "osems_static_db_v1";
+    const DEFAULT_INSTITUTION = "Greenfield Institute of Technology";
+    const ALL_INSTITUTIONS = "All Institutions";
+    const PASS_PERCENTAGE = 40.0;
+
+    const state = {
+      mode: "student",
+      studentSubtab: "exams",
+      adminSubtab: "create",
+      user: null,
+      exams: [],
+      activeExam: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? iso : d.toLocaleString();
+    }
+
+    function showAlert(message, type = "info") {
+      const box = $("global-alert");
+      box.className = `alert alert-${type}`;
+      $("global-alert-text").textContent = message;
+      box.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hideAlert() {
+      $("global-alert").classList.add("hidden");
+    }
+
+    function getScheduleStatus(examDate) {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (examDate > todayStr) return "Upcoming";
+      if (examDate === todayStr) return "Today";
+      return "Past";
+    }
+
+    function getDb() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch {}
+      }
+      const futureDate = new Date();
+      futureDate.setDate(futureDate.getDate() + 2);
+      const examDateStr = futureDate.toISOString().slice(0, 10);
+      const nowStr = new Date().toISOString();
+
+      const seeded = {
+        users: [
+          { id: 1, institution_name: DEFAULT_INSTITUTION, student_id: "STU101", student_name: "Aarav Sharma", password: "pass123", role: "student", ip_address: "browser-session", created_at: nowStr },
+          { id: 2, institution_name: DEFAULT_INSTITUTION, student_id: "STU102", student_name: "Priya Nair", password: "pass123", role: "student", ip_address: "browser-session", created_at: nowStr },
+        ],
+        exams: [
+          {
+            exam_id: 1,
+            institution_name: DEFAULT_INSTITUTION,
+            subject_name: "Computer Science Fundamentals",
+            exam_date: examDateStr,
+            exam_time: "10:00-11:00",
+            questions: [
+              { id: 1, question_text: "Which data structure works on First-In, First-Out (FIFO)?", options: ["Stack", "Queue", "Tree", "Graph"], correct_option: 1 },
+              { id: 2, question_text: "What is the time complexity of binary search on a sorted list?", options: ["O(n)", "O(n^2)", "O(log n)", "O(1)"], correct_option: 2 },
+              { id: 3, question_text: "Which SQL constraint uniquely identifies each row in a table?", options: ["FOREIGN KEY", "CHECK", "PRIMARY KEY", "DEFAULT"], correct_option: 2 },
+              { id: 4, question_text: "Which HTTP status code means a resource was created?", options: ["200", "201", "400", "404"], correct_option: 1 },
+              { id: 5, question_text: "Which built-in Python module provides SHA-256 password hashing?", options: ["sqlite3", "hashlib", "datetime", "json"], correct_option: 1 },
+            ],
+          },
+        ],
+        submissions: [],
+        results: [],
+      };
+      saveDb(seeded);
+      return seeded;
+    }
+
+    function saveDb(db) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function loadInstitutions() {
+      const db = getDb();
+      const set = new Set([DEFAULT_INSTITUTION]);
+      db.users.forEach((u) => set.add(u.institution_name));
+      db.exams.forEach((e) => {
+        if (e.institution_name.toLowerCase() !== ALL_INSTITUTIONS.toLowerCase()) {
+          set.add(e.institution_name);
+        }
+      });
+      $("institution-list").innerHTML = Array.from(set).sort()
+        .map((inst) => `<option value="${escapeHtml(inst)}"></option>`)
+        .join("");
+    }
+
+    function setDefaultCreateExamDate() {
+      const dateInput = $("exam-date");
+      if (!dateInput.value) {
+        const target = new Date();
+        target.setDate(target.getDate() + 3);
+        dateInput.value = target.toISOString().slice(0, 10);
+      }
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      $("mode-student-btn").classList.toggle("active", mode === "student");
+      $("mode-admin-btn").classList.toggle("active", mode === "admin");
+      $("student-portal-section").classList.toggle("hidden", mode !== "student");
+      $("admin-portal-section").classList.toggle("hidden", mode !== "admin");
+      hideAlert();
+      if (mode === "admin") {
+        loadInstitutions();
+        if (state.adminSubtab === "reports") loadAdminReports();
+      } else if (state.user) {
+        loadStudentExams();
+      }
+    }
+
+    function setStudentSubtab(tab) {
+      state.studentSubtab = tab;
+      $("stu-tab-exams").classList.toggle("active", tab === "exams");
+      $("stu-tab-results").classList.toggle("active", tab === "results");
+      $("student-take-panel").classList.add("hidden");
+      $("student-submission-result").classList.add("hidden");
+      $("student-exams-panel").classList.toggle("hidden", tab !== "exams");
+      $("student-results-panel").classList.toggle("hidden", tab !== "results");
+      if (tab === "exams") loadStudentExams();
+      else loadStudentResults();
+    }
+
+    function setAdminSubtab(tab) {
+      state.adminSubtab = tab;
+      $("adm-tab-create").classList.toggle("active", tab === "create");
+      $("adm-tab-reports").classList.toggle("active", tab === "reports");
+      $("admin-create-panel").classList.toggle("hidden", tab !== "create");
+      $("admin-reports-panel").classList.toggle("hidden", tab !== "reports");
+      if (tab === "reports") loadAdminReports();
+    }
+
+    function updateUserUI() {
+      const loggedIn = Boolean(state.user);
+      $("auth-view").classList.toggle("hidden", loggedIn);
+      $("student-dashboard").classList.toggle("hidden", !loggedIn);
+      $("user-pill").classList.toggle("hidden", !loggedIn);
+      if (loggedIn) {
+        $("pill-name").textContent = `${state.user.student_name} (${state.user.student_id})`;
+        $("pill-meta").textContent = state.user.institution_name;
+        $("student-exam-scope-note").textContent = `Showing exams for ${state.user.institution_name} and All Institutions.`;
+        setStudentSubtab("exams");
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === "login";
+      $("tab-login-btn").classList.toggle("active", isLogin);
+      $("tab-register-btn").classList.toggle("active", !isLogin);
+      $("login-form").classList.toggle("hidden", !isLogin);
+      $("register-form").classList.toggle("hidden", isLogin);
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const studentId = $("login-student-id").value.trim();
+      const password = $("login-password").value;
+      const institution = $("login-institution").value.trim();
+
+      if (!studentId || !password) {
+        showAlert("Please enter both Student ID and Password to log in.", "error");
+        return;
+      }
+
+      const db = getDb();
+      let matches = db.users.filter((u) => u.student_id.toLowerCase() === studentId.toLowerCase());
+      if (institution) {
+        matches = matches.filter((u) => u.institution_name.toLowerCase() === institution.toLowerCase());
+      }
+
+      if (!matches.length) {
+        showAlert(`Invalid credentials: Student ID '${studentId}' not found.`, "error");
+        return;
+      }
+      if (matches.length > 1) {
+        const names = matches.map((m) => m.institution_name).join(", ");
+        showAlert(`Student ID '${studentId}' exists in multiple institutions (${names}). Enter Institution Name.`, "error");
+        return;
+      }
+
+      const user = matches[0];
+      if (user.password !== password) {
+        showAlert("Invalid credentials: Incorrect password.", "error");
+        return;
+      }
+
+      state.user = user;
+      showAlert(`Login successful! Welcome back, ${user.student_name}.`, "success");
+      updateUserUI();
+    }
+
+    function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const institution_name = $("reg-institution").value.trim();
+      const student_id = $("reg-student-id").value.trim();
+      const student_name = $("reg-student-name").value.trim();
+      const password = $("reg-password").value;
+
+      if (!institution_name || !student_id || !student_name || password.length < 3) {
+        showAlert("Please fill all fields (password must be at least 3 characters).", "error");
+        return;
+      }
+      if (institution_name.toLowerCase() === ALL_INSTITUTIONS.toLowerCase()) {
+        showAlert(`'${ALL_INSTITUTIONS}' is reserved for exams.`, "error");
+        return;
+      }
+
+      const db = getDb();
+      const dup = db.users.some(
+        (u) => u.institution_name.toLowerCase() === institution_name.toLowerCase() && u.student_id.toLowerCase() === student_id.toLowerCase()
+      );
+      if (dup) {
+        showAlert(`Duplicate ID: '${student_id}' is already registered at '${institution_name}'.`, "error");
+        return;
+      }
+
+      const newUser = {
+        id: db.users.length + 1,
+        institution_name,
+        student_id,
+        student_name,
+        password,
+        role: "student",
+        ip_address: "browser-session",
+        created_at: new Date().toISOString(),
+      };
+      db.users.push(newUser);
+      saveDb(db);
+
+      state.user = newUser;
+      loadInstitutions();
+      showAlert(`Registration successful! Welcome, ${student_name}.`, "success");
+      $("register-form").reset();
+      $("reg-institution").value = institution_name;
+      updateUserUI();
+    }
+
+    function logout() {
+      state.user = null;
+      state.activeExam = null;
+      $("login-password").value = "";
+      updateUserUI();
+      showAlert("You have signed out cleanly.", "info");
+    }
+
+    function loadStudentExams() {
+      if (!state.user) return;
+      const db = getDb();
+      const userInst = state.user.institution_name.toLowerCase();
+      const submittedIds = new Set(
+        db.submissions
+          .filter((s) => s.institution_name.toLowerCase() === userInst && s.student_id.toLowerCase() === state.user.student_id.toLowerCase())
+          .map((s) => s.exam_id)
+      );
+
+      state.exams = db.exams
+        .filter((e) => e.institution_name.toLowerCase() === userInst || e.institution_name.toLowerCase() === ALL_INSTITUTIONS.toLowerCase())
+        .map((e) => ({
+          ...e,
+          schedule_status: getScheduleStatus(e.exam_date),
+          question_count: e.questions.length,
+          already_submitted: submittedIds.has(e.exam_id),
+        }));
+
+      renderStudentExams();
+      populateStudentResultExamFilter();
+    }
+
+    function renderStudentExams() {
+      const grid = $("student-exams-grid");
+      if (!state.exams.length) {
+        grid.innerHTML = `<div class="empty-state">No exams are currently scheduled for ${escapeHtml(state.user.institution_name)}.</div>`;
+        return;
+      }
+      grid.innerHTML = state.exams.map((exam) => {
+        const statusBadgeClass = exam.schedule_status === "Today" ? "badge-warning" : exam.schedule_status === "Upcoming" ? "badge-info" : "badge-neutral";
+        const actionBtn = exam.already_submitted
+          ? `<button class="btn btn-outline btn-sm" type="button" onclick="inspectExamResult(${exam.exam_id})">View Result</button>`
+          : `<button class="btn btn-primary btn-sm" type="button" onclick="startExam(${exam.exam_id})">Start Exam</button>`;
+        const submissionBadge = exam.already_submitted
+          ? `<span class="badge badge-success">Submitted</span>`
+          : `<span class="badge badge-neutral">Not Attempted</span>`;
+        return `
+          <article class="card exam-card">
+            <div>
+              <div class="exam-card-top">
+                <span class="eyebrow">${escapeHtml(exam.institution_name)}</span>
+                <span class="badge ${statusBadgeClass}">${escapeHtml(exam.schedule_status)}</span>
+              </div>
+              <h3>${escapeHtml(exam.subject_name)}</h3>
+              <div class="exam-meta">
+                <span><strong>Exam ID:</strong> #${exam.exam_id}</span>
+                <span><strong>Date:</strong> ${escapeHtml(exam.exam_date)}</span>
+                <span><strong>Time Slot:</strong> ${escapeHtml(exam.exam_time)}</span>
+                <span><strong>Questions:</strong> ${exam.question_count} MCQs</span>
+              </div>
+            </div>
+            <div class="exam-card-actions">${submissionBadge}${actionBtn}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function startExam(examId) {
+      const exam = state.exams.find((e) => e.exam_id === examId);
+      if (!exam) return;
+      if (exam.already_submitted) {
+        showAlert("You have already submitted this exam. Showing your saved results.", "warning");
+        inspectExamResult(examId);
+        return;
+      }
+
+      state.activeExam = exam;
+      $("student-exams-panel").classList.add("hidden");
+      $("student-submission-result").classList.add("hidden");
+      $("student-take-panel").classList.remove("hidden");
+      $("take-exam-inst").textContent = `${exam.institution_name} • Exam #${exam.exam_id}`;
+      $("take-exam-title").textContent = exam.subject_name;
+      $("take-exam-meta").textContent = `Scheduled: ${exam.exam_date} (${exam.exam_time}) • ${exam.question_count} Questions`;
+
+      $("take-exam-form").innerHTML = exam.questions.map((q, qIdx) => `
+        <div class="question-card" id="q-card-${q.id}">
+          <p class="question-title">Q${qIdx + 1}. ${escapeHtml(q.question_text)}</p>
+          <div class="options-list">
+            ${q.options.map((opt, optIdx) => `
+              <label class="option-label">
+                <input type="radio" name="q_${q.id}" value="${optIdx}" />
+                <span><strong>${String.fromCharCode(65 + optIdx)}.</strong> ${escapeHtml(opt)}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("") + `<div class="form-actions"><button class="btn btn-primary" type="submit">Submit Examination</button></div>`;
+    }
+
+    function handleExamSubmit(event) {
+      event.preventDefault();
+      const exam = state.activeExam;
+      if (!exam || !state.user) return;
+
+      const answers = {};
+      let unansweredCount = 0;
+      exam.questions.forEach((q) => {
+        const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        const card = $(`q-card-${q.id}`);
+        if (selected) {
+          answers[String(q.id)] = Number(selected.value);
+          card.classList.remove("unanswered-highlight");
+        } else {
+          unansweredCount += 1;
+          card.classList.add("unanswered-highlight");
+        }
+      });
+
+      if (unansweredCount > 0) {
+        showAlert(`Please answer all questions before submitting (${unansweredCount} unanswered question(s) highlighted).`, "warning");
+        return;
+      }
+
+      const db = getDb();
+      const already = db.submissions.some(
+        (s) => s.exam_id === exam.exam_id && s.institution_name.toLowerCase() === state.user.institution_name.toLowerCase() && s.student_id.toLowerCase() === state.user.student_id.toLowerCase()
+      );
+      if (already) {
+        showAlert("Duplicate submission blocked: You already submitted this exam.", "error");
+        return;
+      }
+
+      let marks = 0;
+      exam.questions.forEach((q) => {
+        if (answers[String(q.id)] === Number(q.correct_option)) marks += 1;
+      });
+      const totalMarks = exam.questions.length;
+      const percentage = totalMarks ? Math.round((marks / totalMarks) * 10000) / 100 : 0;
+      const status = percentage >= PASS_PERCENTAGE ? "Pass" : "Fail";
+      const submissionTime = new Date().toISOString();
+      const submissionId = db.submissions.length + 1;
+
+      db.submissions.push({
+        submission_id: submissionId,
+        institution_name: state.user.institution_name,
+        student_id: state.user.student_id,
+        exam_id: exam.exam_id,
+        answers,
+        submission_time: submissionTime,
+        marks,
+        status,
+        ip_address: "browser-session",
+      });
+
+      db.results.push({
+        result_id: db.results.length + 1,
+        submission_id: submissionId,
+        institution_name: state.user.institution_name,
+        student_id: state.user.student_id,
+        exam_id: exam.exam_id,
+        marks,
+        total_marks: totalMarks,
+        percentage,
+        status,
+        ip_address: "browser-session",
+        evaluated_at: submissionTime,
+      });
+      saveDb(db);
+
+      showAlert(`Exam submitted! Score: ${marks}/${totalMarks} (${percentage}%) - ${status}.`, "success");
+      $("student-take-panel").classList.add("hidden");
+      const spotlight = $("student-submission-result");
+      spotlight.className = `card result-spotlight ${status.toLowerCase()}`;
+      spotlight.innerHTML = `
+        <div class="section-header compact">
+          <div>
+            <span class="eyebrow">Submission Confirmed</span>
+            <h2>${escapeHtml(exam.subject_name)}</h2>
+            <p class="muted">Submitted at ${escapeHtml(formatDateTime(submissionTime))}</p>
+          </div>
+          <span class="badge ${status === "Pass" ? "badge-success" : "badge-danger"}">${escapeHtml(status)}</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Score</div><div class="kpi-value">${marks} / ${totalMarks}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Percentage</div><div class="kpi-value">${percentage}%</div></div>
+          <div class="kpi-card"><div class="kpi-label">Submission ID</div><div class="kpi-value">#${submissionId}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Session</div><div class="kpi-value" style="font-size:1.1rem;">browser-session</div></div>
+        </div>
+        <div class="form-actions" style="margin-top:1rem;gap:0.6rem;">
+          <button class="btn btn-outline" type="button" onclick="setStudentSubtab('exams')">Back to Exams</button>
+          <button class="btn btn-primary" type="button" onclick="setStudentSubtab('results')">View All Results</button>
+        </div>
+      `;
+      spotlight.classList.remove("hidden");
+      loadStudentExams();
+    }
+
+    function populateStudentResultExamFilter() {
+      const select = $("student-result-exam-filter");
+      const current = select.value;
+      select.innerHTML = `<option value="">All Attempted Exams</option>` + state.exams.map(
+        (ex) => `<option value="${ex.exam_id}">#${ex.exam_id} — ${escapeHtml(ex.subject_name)} (${escapeHtml(ex.exam_date)})</option>`
+      ).join("");
+      select.value = current;
+    }
+
+    function inspectExamResult(examId) {
+      setStudentSubtab("results");
+      $("student-result-exam-filter").value = String(examId);
+      loadStudentResults();
+    }
+
+    function loadStudentResults() {
+      if (!state.user) return;
+      const db = getDb();
+      const examId = $("student-result-exam-filter").value;
+      let rows = db.results.filter(
+        (r) => r.student_id.toLowerCase() === state.user.student_id.toLowerCase() && r.institution_name.toLowerCase() === state.user.institution_name.toLowerCase()
+      );
+      if (examId) rows = rows.filter((r) => String(r.exam_id) === examId);
+
+      const container = $("student-results-content");
+      if (!rows.length) {
+        container.innerHTML = `<div class="card empty-state"><h3>Result Unavailable</h3><p>No attempted or evaluated exam record found.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = rows.map((res) => {
+        const exam = db.exams.find((e) => e.exam_id === res.exam_id) || {};
+        return `
+          <article class="card result-spotlight ${res.status.toLowerCase()}">
+            <div class="section-header compact">
+              <div>
+                <span class="eyebrow">${escapeHtml(res.institution_name)} • Exam #${res.exam_id}</span>
+                <h2>${escapeHtml(exam.subject_name || "Exam")}</h2>
+                <p class="muted">Exam Slot: ${escapeHtml(exam.exam_date || "")} (${escapeHtml(exam.exam_time || "")}) • Evaluated: ${escapeHtml(formatDateTime(res.evaluated_at))}</p>
+              </div>
+              <span class="badge ${res.status === "Pass" ? "badge-success" : "badge-danger"}">${escapeHtml(res.status)}</span>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card"><div class="kpi-label">Marks Scored</div><div class="kpi-value">${res.marks} / ${res.total_marks}</div></div>
+              <div class="kpi-card"><div class="kpi-label">Percentage</div><div class="kpi-value">${res.percentage}%</div></div>
+              <div class="kpi-card"><div class="kpi-label">Student ID</div><div class="kpi-value">${escapeHtml(res.student_id)}</div></div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addQuestionBlock(prefill = null) {
+      const list = $("questions-builder-list");
+      const index = list.children.length + 1;
+      const block = document.createElement("div");
+      block.className = "builder-q-card";
+      block.innerHTML = `
+        <div class="builder-q-head">
+          <strong>Question <span class="q-num">${index}</span></strong>
+          <button type="button" class="btn btn-danger-outline btn-sm remove-q-btn">Remove</button>
+        </div>
+        <div class="field">
+          <label>Question Text <span class="req">*</span></label>
+          <input type="text" class="q-text" placeholder="Enter question prompt" value="${escapeHtml(prefill?.question_text || "")}" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="field"><label>Option A <span class="req">*</span></label><input type="text" class="q-opt-0" value="${escapeHtml(prefill?.options?.[0] || "")}" required /></div>
+          <div class="field"><label>Option B <span class="req">*</span></label><input type="text" class="q-opt-1" value="${escapeHtml(prefill?.options?.[1] || "")}" required /></div>
+          <div class="field"><label>Option C <span class="req">*</span></label><input type="text" class="q-opt-2" value="${escapeHtml(prefill?.options?.[2] || "")}" required /></div>
+          <div class="field"><label>Option D <span class="req">*</span></label><input type="text" class="q-opt-3" value="${escapeHtml(prefill?.options?.[3] || "")}" required /></div>
+        </div>
+        <div class="field" style="max-width:240px;">
+          <label>Correct Option <span class="req">*</span></label>
+          <select class="q-correct">
+            <option value="0" ${prefill?.correct_option === 0 ? "selected" : ""}>Option A</option>
+            <option value="1" ${prefill?.correct_option === 1 ? "selected" : ""}>Option B</option>
+            <option value="2" ${prefill?.correct_option === 2 ? "selected" : ""}>Option C</option>
+            <option value="3" ${prefill?.correct_option === 3 ? "selected" : ""}>Option D</option>
+          </select>
+        </div>
+      `;
+      block.querySelector(".remove-q-btn").addEventListener("click", () => {
+        if ($("questions-builder-list").children.length <= 1) {
+          showAlert("An exam must have at least 1 question.", "warning");
+          return;
+        }
+        block.remove();
+        Array.from($("questions-builder-list").children).forEach((el, idx) => {
+          el.querySelector(".q-num").textContent = String(idx + 1);
+        });
+      });
+      list.appendChild(block);
+    }
+
+    function fillSampleExam() {
+      $("exam-institution").value = "All Institutions";
+      $("exam-subject").value = "Web Engineering & Databases";
+      setDefaultCreateExamDate();
+      $("exam-start-time").value = "14:00";
+      $("exam-end-time").value = "15:00";
+      $("questions-builder-list").innerHTML = "";
+      addQuestionBlock({
+        question_text: "Which HTTP method is idempotent and typically used to retrieve resources?",
+        options: ["POST", "GET", "PATCH", "CONNECT"],
+        correct_option: 1,
+      });
+      addQuestionBlock({
+        question_text: "Which SQL keyword guarantees uniqueness across column values?",
+        options: ["UNIQUE", "ORDER BY", "GROUP BY", "LIMIT"],
+        correct_option: 0,
+      });
+      showAlert("Sample exam template filled. Click Save Exam & Publish Schedule.", "info");
+    }
+
+    function handleCreateExamSubmit(event) {
+      event.preventDefault();
+      const institution_name = $("exam-institution").value.trim();
+      const subject_name = $("exam-subject").value.trim();
+      const exam_date = $("exam-date").value;
+      const startTime = $("exam-start-time").value;
+      const endTime = $("exam-end-time").value;
+
+      if (!institution_name || !subject_name || !exam_date || !startTime || !endTime) {
+        showAlert("Please complete Institution, Subject, Date, Start Time, and End Time.", "error");
+        return;
+      }
+      if (endTime <= startTime) {
+        showAlert("End time must be after start time.", "error");
+        return;
+      }
+
+      const questions = [];
+      const blocks = Array.from($("questions-builder-list").children);
+      for (let i = 0; i < blocks.length; i += 1) {
+        const b = blocks[i];
+        const question_text = b.querySelector(".q-text").value.trim();
+        const options = [
+          b.querySelector(".q-opt-0").value.trim(),
+          b.querySelector(".q-opt-1").value.trim(),
+          b.querySelector(".q-opt-2").value.trim(),
+          b.querySelector(".q-opt-3").value.trim(),
+        ];
+        const correct_option = Number(b.querySelector(".q-correct").value);
+        if (!question_text || options.some((o) => !o)) {
+          showAlert(`Question ${i + 1} is incomplete. Fill the prompt and all 4 options.`, "error");
+          return;
+        }
+        questions.push({ id: i + 1, question_text, options, correct_option });
+      }
+
+      const db = getDb();
+      const conflict = db.exams.find((ex) => {
+        if (ex.exam_date !== exam_date) return false;
+        const sameInst = ex.institution_name.toLowerCase() === institution_name.toLowerCase();
+        const eitherAll = ex.institution_name.toLowerCase() === ALL_INSTITUTIONS.toLowerCase() || institution_name.toLowerCase() === ALL_INSTITUTIONS.toLowerCase();
+        if (!sameInst && !eitherAll) return false;
+        const [exStart, exEnd] = ex.exam_time.split("-");
+        return startTime < exEnd && endTime > exStart;
+      });
+
+      if (conflict) {
+        showAlert(`Schedule conflict: '${conflict.subject_name}' is already scheduled on ${conflict.exam_date} (${conflict.exam_time}).`, "error");
+        return;
+      }
+
+      const newExamId = db.exams.length + 1;
+      db.exams.push({
+        exam_id: newExamId,
+        institution_name,
+        subject_name,
+        exam_date,
+        exam_time: `${startTime}-${endTime}`,
+        questions,
+      });
+      saveDb(db);
+
+      showAlert(`Exam '${subject_name}' (#${newExamId}) saved for ${exam_date} (${startTime}-${endTime}).`, "success");
+      loadInstitutions();
+      $("exam-subject").value = "";
+      $("questions-builder-list").innerHTML = "";
+      addQuestionBlock();
+    }
+
+    function loadAdminReports() {
+      const db = getDb();
+      const instFilter = $("filter-institution").value.trim().toLowerCase();
+      const stuFilter = $("filter-student-id").value.trim().toLowerCase();
+      const examFilter = $("filter-exam-id").value;
+      const feedback = $("report-feedback");
+      feedback.classList.add("hidden");
+
+      if (stuFilter && !db.users.some((u) => u.student_id.toLowerCase() === stuFilter)) {
+        feedback.className = "alert alert-error";
+        feedback.textContent = `Invalid Student ID: '${$("filter-student-id").value.trim()}' is not registered.`;
+        feedback.classList.remove("hidden");
+        $("admin-results-tbody").innerHTML = "";
+        return;
+      }
+
+      let filteredResults = db.results.map((r) => {
+        const user = db.users.find((u) => u.student_id.toLowerCase() === r.student_id.toLowerCase() && u.institution_name.toLowerCase() === r.institution_name.toLowerCase()) || {};
+        const exam = db.exams.find((e) => e.exam_id === r.exam_id) || {};
+        return { ...r, student_name: user.student_name, subject_name: exam.subject_name, exam_date: exam.exam_date, exam_time: exam.exam_time };
+      });
+
+      if (instFilter) filteredResults = filteredResults.filter((r) => r.institution_name.toLowerCase() === instFilter);
+      if (stuFilter) filteredResults = filteredResults.filter((r) => r.student_id.toLowerCase() === stuFilter);
+      if (examFilter) filteredResults = filteredResults.filter((r) => String(r.exam_id) === examFilter);
+
+      const passCount = filteredResults.filter((r) => r.status === "Pass").length;
+      const passRate = filteredResults.length ? Math.round((passCount / filteredResults.length) * 1000) / 10 : 0;
+      const distinctInst = new Set(db.users.map((u) => u.institution_name.toLowerCase())).size;
+
+      $("admin-kpi-grid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Registered Students</div><div class="kpi-value">${db.users.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Institutions</div><div class="kpi-value">${distinctInst}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Scheduled Exams</div><div class="kpi-value">${db.exams.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Submissions</div><div class="kpi-value">${filteredResults.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pass Rate</div><div class="kpi-value">${passRate}%</div></div>
+      `;
+
+      $("admin-notifications-list").innerHTML = !db.exams.length
+        ? `<div class="empty-state">No exams scheduled yet.</div>`
+        : db.exams.map((item) => {
+            const status = getScheduleStatus(item.exam_date);
+            const badgeClass = status === "Today" ? "badge-warning" : status === "Upcoming" ? "badge-info" : "badge-neutral";
+            const subCount = db.submissions.filter((s) => s.exam_id === item.exam_id).length;
+            return `
+              <div class="notif-item">
+                <div>
+                  <strong>#${item.exam_id} — ${escapeHtml(item.subject_name)}</strong>
+                  <div class="muted" style="font-size:0.84rem;">
+                    Institution: <strong>${escapeHtml(item.institution_name)}</strong> • ${escapeHtml(item.exam_date)} (${escapeHtml(item.exam_time)}) • ${item.questions.length} Questions
+                  </div>
+                </div>
+                <div class="inline-controls">
+                  <span class="badge badge-neutral">${subCount} Submission(s)</span>
+                  <span class="badge ${badgeClass}">${escapeHtml(status)}</span>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      const prevExam = $("filter-exam-id").value;
+      $("filter-exam-id").innerHTML = `<option value="">All Exams</option>` + db.exams.map(
+        (n) => `<option value="${n.exam_id}">#${n.exam_id} — ${escapeHtml(n.subject_name)} (${escapeHtml(n.exam_date)})</option>`
+      ).join("");
+      $("filter-exam-id").value = prevExam;
+
+      $("admin-results-tbody").innerHTML = !filteredResults.length
+        ? `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:1.4rem;">No submission records match the selected filters.</td></tr>`
+        : filteredResults.map((r) => `
+            <tr>
+              <td><strong>${escapeHtml(r.student_id)}</strong></td>
+              <td>${escapeHtml(r.student_name || "—")}</td>
+              <td>${escapeHtml(r.institution_name)}</td>
+              <td>${escapeHtml(r.subject_name)} (#${r.exam_id})</td>
+              <td>${escapeHtml(r.exam_date)} (${escapeHtml(r.exam_time)})</td>
+              <td>${r.marks} / ${r.total_marks}</td>
+              <td>${r.percentage}%</td>
+              <td><span class="badge ${r.status === "Pass" ? "badge-success" : "badge-danger"}">${escapeHtml(r.status)}</span></td>
+              <td><code>${escapeHtml(r.ip_address || "browser-session")}</code></td>
+              <td>${escapeHtml(formatDateTime(r.evaluated_at))}</td>
+            </tr>
+          `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      $("global-alert-close").addEventListener("click", hideAlert);
+      $("mode-student-btn").addEventListener("click", () => setMode("student"));
+      $("mode-admin-btn").addEventListener("click", () => setMode("admin"));
+      $("logout-btn").addEventListener("click", logout);
+      $("tab-login-btn").addEventListener("click", () => switchAuthTab("login"));
+      $("tab-register-btn").addEventListener("click", () => switchAuthTab("register"));
+      $("login-form").addEventListener("submit", handleLoginSubmit);
+      $("register-form").addEventListener("submit", handleRegisterSubmit);
+      document.querySelectorAll("[data-demo-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchAuthTab("login");
+          $("login-student-id").value = btn.dataset.demoId;
+          $("login-password").value = btn.dataset.demoPass;
+          $("login-institution").value = btn.dataset.demoInst;
+        });
+      });
+      $("stu-tab-exams").addEventListener("click", () => setStudentSubtab("exams"));
+      $("stu-tab-results").addEventListener("click", () => setStudentSubtab("results"));
+      $("stu-refresh-btn").addEventListener("click", () => state.studentSubtab === "exams" ? loadStudentExams() : loadStudentResults());
+      $("cancel-take-btn").addEventListener("click", () => setStudentSubtab("exams"));
+      $("take-exam-form").addEventListener("submit", handleExamSubmit);
+      $("check-result-btn").addEventListener("click", loadStudentResults);
+      $("adm-tab-create").addEventListener("click", () => setAdminSubtab("create"));
+      $("adm-tab-reports").addEventListener("click", () => setAdminSubtab("reports"));
+      $("set-all-inst-btn").addEventListener("click", () => { $("exam-institution").value = "All Institutions"; });
+      $("add-question-btn").addEventListener("click", () => addQuestionBlock());
+      $("fill-sample-exam-btn").addEventListener("click", fillSampleExam);
+      $("create-exam-form").addEventListener("submit", handleCreateExamSubmit);
+      $("admin-refresh-btn").addEventListener("click", loadAdminReports);
+      $("report-filter-form").addEventListener("submit", (e) => { e.preventDefault(); loadAdminReports(); });
+      $("reset-filter-btn").addEventListener("click", () => { $("report-filter-form").reset(); loadAdminReports(); });
+
+      setDefaultCreateExamDate();
+      addQuestionBlock();
+      loadInstitutions();
+    });
+
+    window.startExam = startExam;
+    window.inspectExamResult = inspectExamResult;
+    window.setStudentSubtab = setStudentSubtab;
+  </script>
+</body>
+</html>
