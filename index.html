@@ -4,355 +4,214 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OSEMS — Online School Examination Management System</title>
-  <link rel="stylesheet" href="/static/styles.css" />
-</head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">OSEMS</div>
-        <div>
-          <h1>Online School Examination Management System</h1>
-          <p class="subtitle">Multi-Institution Assessment, Auto-Grading &amp; Academic Reporting</p>
-        </div>
-      </div>
-
-      <div class="topbar-controls">
-        <span id="client-ip-badge" class="ip-pill" title="Detected Client IP Address">IP: detecting...</span>
-
-        <div class="mode-switch" role="tablist" aria-label="Portal Mode">
-          <button id="mode-student-btn" class="mode-btn active" type="button">Student Portal</button>
-          <button id="mode-admin-btn" class="mode-btn" type="button">Demo Teacher/Admin View</button>
-        </div>
-
-        <div id="user-pill" class="user-pill hidden">
-          <div class="user-pill-info">
-            <strong id="pill-name"></strong>
-            <span id="pill-meta"></span>
-          </div>
-          <button id="logout-btn" class="btn btn-outline btn-sm" type="button">Logout</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="container main-content">
-    <!-- Global Alert Banner -->
-    <div id="global-alert" class="alert hidden" role="alert">
-      <span id="global-alert-text"></span>
-      <button id="global-alert-close" class="alert-close" type="button" aria-label="Dismiss">&times;</button>
-    </div>
-
-    <!-- ================================================================ -->
-    <!-- STUDENT PORTAL VIEW                                              -->
-    <!-- ================================================================ -->
-    <section id="student-portal-section">
-      <!-- Auth View (shown when logged out) -->
-      <div id="auth-view" class="auth-layout">
-        <div class="card auth-intro">
-          <span class="eyebrow">Academic Portal</span>
-          <h2>Welcome to OSEMS</h2>
-          <p>
-            Students from <strong>Greenfield Institute of Technology</strong> or any external
-            school/college can register, take scheduled MCQ examinations, and receive instant
-            auto-graded results.
-          </p>
-
-          <div class="demo-box">
-            <h3>Quick Viva Demo Accounts</h3>
-            <p class="muted">Click to auto-fill credentials (password: <code>pass123</code>):</p>
-            <div class="chip-row">
-              <button type="button" class="chip-btn" data-demo-id="STU101" data-demo-pass="pass123" data-demo-inst="Greenfield Institute of Technology">
-                Aarav Sharma (STU101)
-              </button>
-              <button type="button" class="chip-btn" data-demo-id="STU102" data-demo-pass="pass123" data-demo-inst="Greenfield Institute of Technology">
-                Priya Nair (STU102)
-              </button>
-            </div>
-            <p class="muted small-note">
-              Need to create exams or inspect reports? Switch to
-              <strong>Demo Teacher/Admin View</strong> in the header anytime.
-            </p>
-          </div>
-        </div>
-
-        <div class="card auth-card">
-          <div class="tab-bar">
-            <button id="tab-login-btn" class="tab-btn active" type="button">Student Login</button>
-            <button id="tab-register-btn" class="tab-btn" type="button">New Student Registration</button>
-          </div>
-
-          <!-- Login Form -->
-          <form id="login-form" class="form-stack" novalidate>
-            <div class="field">
-              <label for="login-student-id">Student ID <span class="req">*</span></label>
-              <input id="login-student-id" type="text" placeholder="e.g., STU101" required />
-            </div>
-
-            <div class="field">
-              <label for="login-password">Password <span class="req">*</span></label>
-              <input id="login-password" type="password" placeholder="Enter your password" required />
-            </div>
-
-            <div class="field">
-              <label for="login-institution">Institution Name <span class="muted">(optional, for disambiguation)</span></label>
-              <input id="login-institution" type="text" list="institution-list" placeholder="Leave blank if ID is unique" />
-            </div>
-
-            <button class="btn btn-primary btn-block" type="submit">Sign In to Student Portal</button>
-          </form>
-
-          <!-- Registration Form -->
-          <form id="register-form" class="form-stack hidden" novalidate>
-            <div class="field">
-              <label for="reg-institution">Institution / School / College Name <span class="req">*</span></label>
-              <input
-                id="reg-institution"
-                type="text"
-                list="institution-list"
-                value="Greenfield Institute of Technology"
-                placeholder="Enter your school or college name"
-                required
-              />
-              <small class="field-hint">Defaulted to Greenfield Institute of Technology — edit for any other college.</small>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="field">
-                <label for="reg-student-id">Student ID <span class="req">*</span></label>
-                <input id="reg-student-id" type="text" placeholder="e.g., STU205" required />
-              </div>
-
-              <div class="field">
-                <label for="reg-student-name">Full Name <span class="req">*</span></label>
-                <input id="reg-student-name" type="text" placeholder="e.g., Riya Verma" required />
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="reg-password">Password <span class="req">*</span></label>
-              <input id="reg-password" type="password" placeholder="Minimum 3 characters" required />
-            </div>
-
-            <button class="btn btn-primary btn-block" type="submit">Register &amp; Continue</button>
-          </form>
-        </div>
-      </div>
-
-      <!-- Student Dashboard (shown when logged in) -->
-      <div id="student-dashboard" class="hidden">
-        <div class="subnav-bar">
-          <div class="subnav-tabs">
-            <button id="stu-tab-exams" class="subnav-btn active" type="button">Available Exams</button>
-            <button id="stu-tab-results" class="subnav-btn" type="button">My Results</button>
-          </div>
-          <button id="stu-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh</button>
-        </div>
-
-        <!-- Available Exams List -->
-        <div id="student-exams-panel">
-          <div class="section-header">
-            <div>
-              <h2>Available Examinations</h2>
-              <p class="muted" id="student-exam-scope-note"></p>
-            </div>
-          </div>
-          <div id="student-exams-grid" class="card-grid"></div>
-        </div>
-
-        <!-- Active Exam Taking Panel -->
-        <div id="student-take-panel" class="hidden">
-          <div class="card exam-runner-header">
-            <div>
-              <span class="eyebrow" id="take-exam-inst"></span>
-              <h2 id="take-exam-title"></h2>
-              <p class="muted" id="take-exam-meta"></p>
-            </div>
-            <button id="cancel-take-btn" class="btn btn-outline" type="button">Back to Exams</button>
-          </div>
-
-          <form id="take-exam-form" class="question-stack"></form>
-        </div>
-
-        <!-- Instant Submission Confirmation Panel -->
-        <div id="student-submission-result" class="card result-spotlight hidden"></div>
-
-        <!-- Student Results Panel -->
-        <div id="student-results-panel" class="hidden">
-          <div class="card filter-card">
-            <div class="section-header compact">
-              <div>
-                <h2>Examination Results</h2>
-                <p class="muted">Inspect evaluated scores or check status for a specific exam.</p>
-              </div>
-              <div class="inline-controls">
-                <select id="student-result-exam-filter" aria-label="Filter by exam">
-                  <option value="">All Attempted Exams</option>
-                </select>
-                <button id="check-result-btn" class="btn btn-primary btn-sm" type="button">Check Result</button>
-              </div>
-            </div>
-          </div>
-          <div id="student-results-content" class="stack-md"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!-- TEACHER / ADMIN VIEW                                             -->
-    <!-- ================================================================ -->
-    <section id="admin-portal-section" class="hidden">
-      <div class="subnav-bar">
-        <div class="subnav-tabs">
-          <button id="adm-tab-create" class="subnav-btn active" type="button">Create New Exam</button>
-          <button id="adm-tab-reports" class="subnav-btn" type="button">Reports &amp; Notifications</button>
-        </div>
-        <span class="badge badge-info">Demo Teacher / Admin Mode</span>
-      </div>
-
-      <!-- Create New Exam Panel -->
-      <div id="admin-create-panel" class="card">
-        <div class="section-header">
-          <div>
-            <h2>Create New Examination &amp; Question Set</h2>
-            <p class="muted">
-              Schedule a new exam for any institution or all institutions. SQLite automatically checks
-              date &amp; time-slot overlaps.
-            </p>
-          </div>
-          <button id="fill-sample-exam-btn" class="btn btn-outline btn-sm" type="button">
-            Auto-Fill Sample Exam
-          </button>
-        </div>
-
-        <form id="create-exam-form" class="form-stack" novalidate>
-          <div class="form-grid-2">
-            <div class="field">
-              <label for="exam-institution">Target Institution <span class="req">*</span></label>
-              <div class="input-with-chip">
-                <input
-                  id="exam-institution"
-                  type="text"
-                  list="institution-list"
-                  value="Greenfield Institute of Technology"
-                  placeholder="Institution name or All Institutions"
-                  required
-                />
-                <button id="set-all-inst-btn" class="chip-btn" type="button">All Institutions</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="exam-subject">Subject Name <span class="req">*</span></label>
-              <input id="exam-subject" type="text" placeholder="e.g., Database Management Systems" required />
-            </div>
-          </div>
-
-          <div class="form-grid-3">
-            <div class="field">
-              <label for="exam-date">Exam Date <span class="req">*</span></label>
-              <input id="exam-date" type="date" required />
-            </div>
-
-            <div class="field">
-              <label for="exam-start-time">Start Time <span class="req">*</span></label>
-              <input id="exam-start-time" type="time" value="14:00" required />
-            </div>
-
-            <div class="field">
-              <label for="exam-end-time">End Time <span class="req">*</span></label>
-              <input id="exam-end-time" type="time" value="15:00" required />
-            </div>
-          </div>
-
-          <div class="questions-builder-header">
-            <h3>Multiple-Choice Questions</h3>
-            <button id="add-question-btn" class="btn btn-outline btn-sm" type="button">+ Add Question</button>
-          </div>
-
-          <div id="questions-builder-list" class="question-stack"></div>
-
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Save Exam &amp; Publish Schedule</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- Reports & Notifications Panel -->
-      <div id="admin-reports-panel" class="hidden stack-lg">
-        <div id="admin-kpi-grid" class="kpi-grid"></div>
-
-        <div class="card">
-          <div class="section-header compact">
-            <div>
-              <h2>Upcoming Exam Schedules &amp; Notifications</h2>
-              <p class="muted">Live schedule feed across all institutions.</p>
-            </div>
-            <button id="admin-refresh-btn" class="btn btn-outline btn-sm" type="button">Refresh Reports</button>
-          </div>
-          <div id="admin-notifications-list" class="notifications-list"></div>
-        </div>
-
-        <div class="card">
-          <div class="section-header">
-            <div>
-              <h2>Student &amp; Institution Result Report</h2>
-              <p class="muted">Filter by institution, student ID, or exam. Invalid IDs display clear diagnostics.</p>
-            </div>
-          </div>
-
-          <form id="report-filter-form" class="filter-bar">
-            <div class="field">
-              <label for="filter-institution">Institution</label>
-              <input id="filter-institution" type="text" list="institution-list" placeholder="All institutions" />
-            </div>
-
-            <div class="field">
-              <label for="filter-student-id">Student ID</label>
-              <input id="filter-student-id" type="text" placeholder="e.g., STU101" />
-            </div>
-
-            <div class="field">
-              <label for="filter-exam-id">Exam</label>
-              <select id="filter-exam-id">
-                <option value="">All Exams</option>
-              </select>
-            </div>
-
-            <div class="filter-actions">
-              <button class="btn btn-primary btn-sm" type="submit">Filter</button>
-              <button id="reset-filter-btn" class="btn btn-outline btn-sm" type="button">Reset</button>
-            </div>
-          </form>
-
-          <div id="report-feedback" class="hidden"></div>
-
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Student ID</th>
-                  <th>Student Name</th>
-                  <th>Institution</th>
-                  <th>Subject</th>
-                  <th>Date &amp; Slot</th>
-                  <th>Marks</th>
-                  <th>Percentage</th>
-                  <th>Status</th>
-                  <th>User IP</th>
-                  <th>Submitted At</th>
-                </tr>
-              </thead>
-              <tbody id="admin-results-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <datalist id="institution-list"></datalist>
-
-  <script src="/static/app.js"></script>
-</body>
-</html>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dce3ee;
+      --text: #16243b;
+      --muted: #5b6b84;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    .container { width: min(1140px, 94vw); margin: 0 auto; }
+    .topbar {
+      background: linear-gradient(135deg, #132a4a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 1rem 0;
+      box-shadow: 0 4px 14px rgba(19, 42, 74, 0.22);
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.9rem; }
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 0.45rem 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .subtitle { margin: 0.1rem 0 0; font-size: 0.82rem; color: rgba(255, 255, 255, 0.82); }
+    .topbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .ip-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.28);
+      padding: 0.22rem;
+      border-radius: 10px;
+      gap: 0.25rem;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.86);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #ffffff; color: var(--primary-dark); }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 0.35rem 0.65rem;
+    }
+    .user-pill-info { display: flex; flex-direction: column; font-size: 0.78rem; line-height: 1.25; }
+    .user-pill .btn-outline { color: #ffffff; border-color: rgba(255, 255, 255, 0.5); background: transparent; }
+    .main-content { padding: 1.6rem 0 3rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .stack-md { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+    .stack-lg { display: flex; flex-direction: column; gap: 1.35rem; }
+    .alert {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+    .alert-success { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+    .alert-error { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+    .alert-info { background: var(--primary-soft); color: var(--primary-dark); border-color: #bfdbfe; }
+    .alert-warning { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
+    .alert-close { border: none; background: transparent; font-size: 1.25rem; line-height: 1; cursor: pointer; color: inherit; }
+    .auth-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.5rem; align-items: start; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .auth-intro h2 { margin: 0 0 0.6rem; font-size: 1.5rem; }
+    .demo-box {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .demo-box h3 { margin: 0 0 0.35rem; font-size: 0.95rem; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.65rem 0; }
+    .chip-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .small-note { font-size: 0.82rem; margin-bottom: 0; }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.25rem;
+      margin-bottom: 1.2rem;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08); }
+    .subnav-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .subnav-tabs { display: flex; gap: 0.5rem; }
+    .subnav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .subnav-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .form-stack { display: flex; flex-direction: column; gap: 1rem; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .req { color: var(--danger); }
+    .muted { color: var(--muted); font-weight: 400; }
+    .field input, .field select, .inline-controls select {
+      width: 100%;
+      padding: 0.62rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .field-hint { font-size: 0.78rem; color: var(--muted); }
+    .input-with-chip { display: flex; gap: 0.5rem; align-items: center; }
+    .input-with-chip input { flex: 1; }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1.1rem;
+      font-size: 0
